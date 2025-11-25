@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>T*i*p*F* Automated Fee Payment</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header>
+      <marquee>
+        <div class="logo">
+          The Interdependent People Foundation (T*I*P*F)
+        </div></marquee
+      >
+    </header>
+
+    <main>
+      <div class="payment-container">
+        <h2>Automated Student Fee Payment</h2>
+        <p class="instruction">
+          Enter student details and select the fee type to proceed with payment
+          securely.
+        </p>
+
+        <form id="paymentForm">
+          <fieldset>
+            <legend>Student Information</legend>
+            <div class="form-group">
+              <label for="studentID">Matriculation/Student ID:</label>
+              <input
+                type="text"
+                id="studentID"
+                required
+                placeholder="e.g., TIPF/2023/1001"
+              />
+            </div>
+            <div class="form-group">
+              <label for="studentName">Student Full Name:</label>
+              <input
+                type="text"
+                id="studentName"
+                required
+                placeholder="Must match school records"
+              />
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Fee Details</legend>
+            <div class="form-group">
+              <label for="feeType">Fee Type:</label>
+              <select id="feeType" required>
+                <option value="">-- Select Fee Type --</option>
+                <option value="tuition_2024">2024/2025 Academic Tuition</option>
+                <option value="hostel_fee">Hostel Accommodation Fee</option>
+                <option value="examination_fee">Examination Fee</option>
+                <option value="application_fee">
+                  New Student Application Fee
+                </option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="amount">Amount (₦):</label>
+              <input
+                type="number"
+                id="amount"
+                required
+                min="1000"
+                placeholder="e.g., 50000.00"
+              />
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Payer Contact</legend>
+            <div class="form-group">
+              <label for="email">Payer Email Address:</label>
+              <input
+                type="email"
+                id="email"
+                required
+                placeholder="Required for receipt"
+              />
+            </div>
+            <div class="form-group">
+              <label for="phone">Payer Phone Number (Optional):</label>
+              <input type="tel" id="phone" placeholder="e.g., 080XXXXXXXX" />
+            </div>
+          </fieldset>
+
+          <button type="submit" id="payButton" class="pay-btn">
+            Proceed to Payment Gateway
+          </button>
+        </form>
+
+        <p class="secure-note">
+          Payments secured by [Paystack/Flutterwave Logo or Text].
+        </p>
+        <div id="paymentStatus" class="status-message"></div>
+      </div>
+    </main>
+
+    <footer>
+      <p>
+        &copy; 2025 T*i*p*F*. All Rights Reserved. | System powered by
+        Maintenance Department
+      </p>
+    </footer>
+
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
